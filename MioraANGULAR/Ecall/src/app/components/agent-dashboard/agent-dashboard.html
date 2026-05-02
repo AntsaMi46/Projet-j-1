@@ -1,0 +1,101 @@
+<div class="dash-wrapper" *ngIf="agent">
+
+  <!--notification-->
+  <div class="toast" [class.show]="notification.message"
+       [class.toast-success]="notification.type === 'success'"
+       [class.toast-error]="notification.type === 'error'">
+    {{ notification.message }}
+  </div>
+
+  <!--modale confirmation suppression-->
+  <div class="modal-overlay" *ngIf="showDeleteConfirm">
+    <div class="modal-card danger-modal">
+      <div class="danger-icon"></div>
+      <h3>Supprimer votre compte ?</h3>
+      <p>Cette action est <strong>irréversible</strong>. Toutes vos données seront perdues.</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="showDeleteConfirm = false">Annuler</button>
+        <button class="btn-danger-confirm" (click)="deleteAccount()">Oui, supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!--navbar-->
+  <nav class="dash-nav">
+    <div class="nav-brand">E-Call <span class="agent-tag">Agent</span></div>
+    <button class="btn-logout" (click)="deconnexion()">Déconnexion</button>
+  </nav>
+
+  <div class="dash-content">
+
+    <!--carte profil-->
+    <div class="profile-card">
+      <div class="avatar">
+        {{ agent.name ? agent.name.charAt(0).toUpperCase() : 'A' }}
+      </div>
+      <div class="profile-info">
+        <h2>{{ agent.name }}</h2>
+        <p class="profile-email">{{ agent.email }}</p>
+        <span class="badge-agent">Agent de support</span>
+      </div>
+    </div>
+
+    <!--Infos-->
+    <div class="info-section">
+      <div class="section-header">
+        <h3>Mes informations</h3>
+        <button class="btn-edit-toggle" (click)="toggleEdit()">
+          {{ editMode ? '✕ Annuler' : ' Modifier' }}
+        </button>
+      </div>
+
+      <!--mode lecture-->
+      <div *ngIf="!editMode" class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Nom complet</span>
+          <span class="info-value">{{ agent.name }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Adresse email</span>
+          <span class="info-value">{{ agent.email }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Identifiant</span>
+          <span class="info-value">#{{ agent.id }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Rôle</span>
+          <span class="info-value">Agent</span>
+        </div>
+      </div>
+
+      <!--mode édition-->
+      <div *ngIf="editMode" class="edit-form">
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" [(ngModel)]="editData.name" name="ename" placeholder="Votre nom" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="editData.email" name="eemail" placeholder="votre@email.mg" />
+        </div>
+        <div class="form-group">
+          <label>Nouveau mot de passe <span class="optional">(optionnel)</span></label>
+          <input type="password" [(ngModel)]="editData.password" name="epass" placeholder="Laisser vide pour ne pas changer" />
+        </div>
+        <button class="btn-save" (click)="saveChanges()">Enregistrer les modifications</button>
+      </div>
+    </div>
+
+    <div class="danger-zone">
+      <div class="danger-header">
+        <h3>Zone dangereuse</h3>
+        <p>La suppression de votre compte est définitive et irréversible.</p>
+      </div>
+      <button class="btn-delete-account" (click)="confirmDelete()">
+        Supprimer mon compte
+      </button>
+    </div>
+
+  </div>
+</div>

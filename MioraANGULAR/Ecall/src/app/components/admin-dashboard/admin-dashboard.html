@@ -1,0 +1,207 @@
+<div class="dash-wrapper">
+
+  <!--notification-->
+  <div class="toast" [class.show]="notification.message"
+       [class.toast-success]="notification.type === 'success'"
+       [class.toast-error]="notification.type === 'error'">
+    {{ notification.message }}
+  </div>
+
+  <!--modale confirmation suppression-->
+  <div class="modal-overlay" *ngIf="deleteModal.show">
+    <div class="modal-card danger-modal">
+      <div class="danger-icon-wrap">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+      </div>
+      <h3>Confirmer la suppression</h3>
+      <p>Vous allez supprimer <strong>{{ deleteModal.label }}</strong>.<br>Cette action est irréversible.</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="cancelDelete()">Annuler</button>
+        <button class="btn-danger-confirm" (click)="executeDelete()">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!--Navbar-->
+  <nav class="dash-nav">
+    <div class="nav-brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      E-Call <span class="admin-tag">Admin</span>
+    </div>
+    <button class="btn-logout" (click)="deconnexion()">Déconnexion</button>
+  </nav>
+
+  <div class="dash-content">
+
+    <!--onglet-->
+    <div class="tabs">
+      <button [class.active]="activeTab === 'agents'" (click)="activeTab = 'agents'">
+        Agents <span class="tab-count">{{ agents.length }}</span>
+      </button>
+      <button [class.active]="activeTab === 'admins'" (click)="activeTab = 'admins'">
+        Admins <span class="tab-count">{{ admins.length }}</span>
+      </button>
+      <button [class.active]="activeTab === 'clients'" (click)="activeTab = 'clients'">
+        Clients <span class="tab-count">{{ clients.length }}</span>
+      </button>
+    </div>
+
+    <!--agent-->
+    <div *ngIf="activeTab === 'agents'" class="section">
+
+      <!--modale edition agent-->
+      <div class="modal-overlay" *ngIf="editingAgent" (click)="editingAgent = null">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+          <h3>Modifier l'agent</h3>
+          <form autocomplete="off">
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" autocomplete="off" [(ngModel)]="editingAgent.name" name="ename" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" autocomplete="off" [(ngModel)]="editingAgent.email" name="eemail" />
+            </div>
+            <div class="form-group">
+              <label>Mot de passe</label>
+              <input type="password" autocomplete="new-password" [(ngModel)]="editingAgent.password" name="epass" />
+            </div>
+          </form>
+          <div class="modal-actions">
+            <button class="btn-cancel" (click)="editingAgent = null">Annuler</button>
+            <button class="btn-save" (click)="saveEditAgent()">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+
+      <!--formulaire ajout-->
+      <div class="add-form">
+        <h3>Ajouter un agent</h3>
+        <form autocomplete="off" class="form-row">
+          <input type="text" autocomplete="off" [(ngModel)]="newAgent.name" placeholder="Nom" name="aname" />
+          <input type="email" autocomplete="off" [(ngModel)]="newAgent.email" placeholder="Email" name="aemail" />
+          <input type="password" autocomplete="new-password" [(ngModel)]="newAgent.password" placeholder="Mot de passe" name="apass" />
+          <button type="button" class="btn-add" (click)="addAgent()">+ Ajouter</button>
+        </form>
+      </div>
+
+      <!--tableau-->
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Nom</th><th>Email</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let agent of agents">
+              <td>#{{ agent.id }}</td>
+              <td>{{ agent.name }}</td>
+              <td>{{ agent.email }}</td>
+              <td class="actions-cell">
+                <button class="btn-edit" (click)="startEditAgent(agent)">Modifier</button>
+                <button class="btn-delete" (click)="confirmDelete('agent', agent.id, agent.name)">Supprimer</button>
+              </td>
+            </tr>
+            <tr *ngIf="agents.length === 0"><td colspan="4" class="empty-row">Aucun agent trouvé.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!--admin-->
+    <div *ngIf="activeTab === 'admins'" class="section">
+
+      <div class="modal-overlay" *ngIf="editingAdmin" (click)="editingAdmin = null">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+          <h3>Modifier l'admin</h3>
+          <form autocomplete="off">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" autocomplete="off" [(ngModel)]="editingAdmin.email" name="admemail" />
+            </div>
+            <div class="form-group">
+              <label>Mot de passe</label>
+              <input type="password" autocomplete="new-password" [(ngModel)]="editingAdmin.password" name="admpass" />
+            </div>
+          </form>
+          <div class="modal-actions">
+            <button class="btn-cancel" (click)="editingAdmin = null">Annuler</button>
+            <button class="btn-save" (click)="saveEditAdmin()">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="add-form">
+        <h3>Ajouter un admin</h3>
+        <form autocomplete="off" class="form-row">
+          <input type="email" autocomplete="off" [(ngModel)]="newAdmin.email" placeholder="Email" name="nadmemail" />
+          <input type="password" autocomplete="new-password" [(ngModel)]="newAdmin.password" placeholder="Mot de passe" name="nadmpass" />
+          <button type="button" class="btn-add" (click)="addAdmin()">+ Ajouter</button>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Email</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let admin of admins">
+              <td>#{{ admin.id }}</td>
+              <td>{{ admin.email }}</td>
+              <td class="actions-cell">
+                <button class="btn-edit" (click)="startEditAdmin(admin)">Modifier</button>
+                <button class="btn-delete" (click)="confirmDelete('admin', admin.id, admin.email)">Supprimer</button>
+              </td>
+            </tr>
+            <tr *ngIf="admins.length === 0"><td colspan="3" class="empty-row">Aucun admin trouvé.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!--client-->
+    <div *ngIf="activeTab === 'clients'" class="section">
+
+      <div class="modal-overlay" *ngIf="editingClient" (click)="editingClient = null">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+          <h3>Modifier le client</h3>
+          <form autocomplete="off">
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" autocomplete="off" [(ngModel)]="editingClient.name" name="cname" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" autocomplete="off" [(ngModel)]="editingClient.email" name="cemail" />
+            </div>
+            <div class="form-group">
+              <label>Mot de passe</label>
+              <input type="password" autocomplete="new-password" [(ngModel)]="editingClient.password" name="cpass" />
+            </div>
+          </form>
+          <div class="modal-actions">
+            <button class="btn-cancel" (click)="editingClient = null">Annuler</button>
+            <button class="btn-save" (click)="saveEditClient()">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Nom</th><th>Email</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let client of clients">
+              <td>#{{ client.id }}</td>
+              <td>{{ client.name }}</td>
+              <td>{{ client.email }}</td>
+              <td class="actions-cell">
+                <button class="btn-edit" (click)="startEditClient(client)">Modifier</button>
+                <button class="btn-delete" (click)="confirmDelete('client', client.id, client.name)">Supprimer</button>
+              </td>
+            </tr>
+            <tr *ngIf="clients.length === 0"><td colspan="4" class="empty-row">Aucun client trouvé.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

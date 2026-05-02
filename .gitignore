@@ -1,0 +1,11 @@
+# Empêcher d'envoyer les dépendances lourdes d'Angular
+MioraANGULAR/node_modules/
+MioraANGULAR/dist/
+
+# Empêcher d'envoyer les dossiers de build de l'API
+API_PROJET/target/
+API_PROJET/bin/
+
+# Fichiers de configuration de l'éditeur
+.vscode/
+.idea/
