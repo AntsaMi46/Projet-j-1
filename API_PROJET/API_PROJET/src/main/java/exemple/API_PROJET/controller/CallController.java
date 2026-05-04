@@ -15,11 +15,6 @@ public class CallController {
         this.callService = callService;
     }
 
-    @GetMapping
-    public List<Appel> getAllCalls() {
-        return callService.getAllCalls();
-    }
-
     @PostMapping
     public Appel createCall(@RequestBody Appel appel) {
         return callService.createCall(appel);
@@ -37,6 +32,13 @@ public class CallController {
 
     @GetMapping("/client/{clientId}")
     public List<Appel> getCallsByClient(@PathVariable Long clientId) {
-        return callService.getCallsByClient(clientId);
+        return callService.getCallsByClient(clientId);}
+
+    @GetMapping
+    public List<Appel> getAllAppels() {
+        return callService.getAllAppels();}
+    @PutMapping("/{id}/status")
+    public Appel updateStatus(@PathVariable Long id,@RequestParam String status){
+        return callService.updateStatus(id,status);
     }
-    }
+}

@@ -93,6 +93,7 @@ import { ClientService } from '../../services/client-service';
     .error-bg { background: rgba(239, 68, 68, 0.1); border-color: #ef4444; color: #f87171; }
     .success-bg { background: rgba(34, 197, 94, 0.1); border-color: #22c55e; color: #86efac; }
     .btn-link { background: none; border: none; color: #38bdf8; font-size: 0.85rem; cursor: pointer; margin-top: 1rem; width: 100%; }
+    
   `]
 })
 export class Home {
@@ -106,11 +107,12 @@ export class Home {
   successMessage = '';
 
   toggleMode() {
-    this.isLogin = !this.isLogin;
-    this.errorMessage = '';
-    this.successMessage = '';
-    this.userData = { name: '', email: '', password: '' };
-  }
+  this.isLogin = !this.isLogin;
+  this.errorMessage = '';
+  this.successMessage = '';
+  this.userData = { name: '', email: '', password: '' };
+  this.cdr.detectChanges();
+}
 
   handleSubmit() {
     this.errorMessage = '';
@@ -135,6 +137,7 @@ export class Home {
       };
       this.clientService.sinscrire(payload).subscribe({
         next: () => {
+          this.errorMessage='';
           this.successMessage = 'Compte créé ! Vous pouvez vous connecter.';
           this.cdr.detectChanges();
           setTimeout(() => {

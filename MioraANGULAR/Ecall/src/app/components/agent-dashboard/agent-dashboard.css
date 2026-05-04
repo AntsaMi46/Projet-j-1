@@ -149,3 +149,4 @@
   font-weight: 700; cursor: pointer; transition: 0.2s;
 }
 .btn-danger-confirm:hover { transform: translateY(-1px); box-shadow: 0 6px 15px rgba(239,68,68,0.3); }
+.btn-back { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; padding: 0.5rem 1rem;}

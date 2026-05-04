@@ -26,7 +26,7 @@ export class AgentLogin {
     this.agentService.login(this.credentials).subscribe({
       next: () => {
         this.loading = false;
-        this.router.navigate(['/agent-dashboard']);
+        this.router.navigate(['/agent-home']);
       },
       error: () => {
         this.loading = false;

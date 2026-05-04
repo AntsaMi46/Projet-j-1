@@ -1,0 +1,19 @@
+<h2>Liste des appels (Admin)</h2>
+<p>En cours : {{ enCours }} | Terminés : {{ termines }}</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th><th>Nom appelant</th><th>Client</th><th>Agent</th><th>Date</th><th>Statut</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let appel of appels">
+      <td>{{ appel.id }}</td>
+      <td>{{ appel.callerName }}</td>
+      <td>{{ appel.client?.name }}</td>
+      <td>{{ appel.agent?.name }}</td>
+      <td>{{ appel.callTime | date:'short' }}</td>
+      <td>{{ appel.status }}</td>
+    </tr>
+  </tbody>
+</table>

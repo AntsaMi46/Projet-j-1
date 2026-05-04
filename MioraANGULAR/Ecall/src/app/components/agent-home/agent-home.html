@@ -1,0 +1,77 @@
+<div class="home-wrapper">
+
+  <nav class="nav">
+    <div class="nav-brand"> E-Call <span class="agent-tag">Agent</span></div>
+    <div class="nav-info" *ngIf="agent">{{ agent.name }}</div>
+    <button class="btn-logout" (click)="deconnexion()">Déconnexion</button>
+  </nav>
+
+  <!-- Menu principal -->
+  <div class="menu-container" *ngIf="activeMenu === 'home'">
+    <h2 class="welcome">Bienvenue, <span>{{ agent?.name }}</span></h2>
+    <p class="welcome-sub">Que voulez-vous faire ?</p>
+    <div class="menu-cards">
+
+      <div class="menu-card" (click)="goToInformation()">
+        <div class="menu-icon"></div>
+        <h3>Information</h3>
+        <p>Voir et modifier vos informations personnelles</p>
+        <span class="menu-arrow">-></span>
+      </div>
+
+      <div class="menu-card" (click)="showAppels()">
+        <div class="menu-icon"></div>
+        <h3>Appels</h3>
+        <p>Voir tous les appels des clients</p>
+        <span class="menu-arrow">-></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Vue Appels -->
+  <div class="appels-container" *ngIf="activeMenu === 'appels'">
+    <div class="appels-header">
+      <button class="btn-back" (click)="activeMenu = 'home'">← Retour</button>
+      <h2>Liste des appels</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Heure</th>
+            <th>Statut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let appel of appels">
+            <td>#{{ appel.id }}</td>
+            <td>{{ appel.callerName }}</td>
+            <td>{{ appel.callTime | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <span class="badge" [class.badge-encours]="appel.status === 'EN_ATTENTE' || appel.status === 'EN_COURS'"
+                    [class.badge-termine]="appel.status === 'TERMINE'">
+                {{ appel.status === 'TERMINE' ? 'Terminé' : 'En cours' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-termine" *ngIf="appel.status !== 'TERMINE'"
+                      (click)="updateStatus(appel.id, 'TERMINE')">
+                Terminer
+              </button>
+              <span *ngIf="appel.status === 'TERMINE'" class="done">✓</span>
+            </td>
+          </tr>
+          <tr *ngIf="appels.length === 0">
+            <td colspan="5" class="empty">Aucun appel pour le moment.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

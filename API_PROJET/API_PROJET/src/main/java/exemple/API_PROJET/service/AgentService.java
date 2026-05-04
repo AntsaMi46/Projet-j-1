@@ -12,22 +12,23 @@ import java.util.List;
 public class AgentService {
     private final AgentRepository agentRepository;
     private final AdminRepository adminRepository;
+    private final EmailService emailService;
 
-    // AdminRepository ajouté dans le constructeur
     public AgentService(AgentRepository agentRepository,
-                        AdminRepository adminRepository) {
+                        AdminRepository adminRepository,
+                        EmailService emailService) {
         this.agentRepository = agentRepository;
         this.adminRepository = adminRepository;
+        this.emailService=emailService;
     }
 
-    // Retourne Object car peut retourner Agent ou Admin
     public Object loginAgent(String email, String password) {
-        // 1. Cherche dans la table agents
+    //cherche dans la table agents
         Agent agent = agentRepository.findByEmail(email);
         if (agent != null && agent.getPassword().equals(password)) {
             return agent;
         }
-        // 2. L'admin peut aussi se connecter côté agent
+    //L'admin peut aussi se connecter côté agent
         Admin admin = adminRepository.findByEmail(email);
         if (admin != null && admin.getPassword().equals(password)) {
             return admin;
@@ -45,10 +46,15 @@ public class AgentService {
         agent.setName(agentDetails.getName());
         agent.setEmail(agentDetails.getEmail());
         agent.setPassword(agentDetails.getPassword());
-        return agentRepository.save(agent);
+        Agent updated = agentRepository.save(agent);
+        emailService.sendUpdateNotification(updated.getEmail(), updated.getName()); // ← ajoute
+        return updated;
     }
 
     public void deleteAgent(Long id) {
+
+        Agent agent = agentRepository.findById(id).orElseThrow();
+        emailService.sendEmail(agent.getEmail(), "Suppression de votre compte - E-Call", "Bonjour " + agent.getName() + ",\n\nVotre compte agent a été supprimé de la plateforme E-Call.\n\nCordialement,\nL'équipe E-Call");
         agentRepository.deleteById(id);
     }
 
@@ -57,6 +63,8 @@ public class AgentService {
     }
 
     public Agent createAgent(Agent agent) {
-        return agentRepository.save(agent);
+        Agent saved= agentRepository.save(agent);
+        emailService.sendWelcomeAgent(saved.getEmail(), saved.getName(), saved.getPassword()); // ← ajoute
+        return saved;
     }
 }

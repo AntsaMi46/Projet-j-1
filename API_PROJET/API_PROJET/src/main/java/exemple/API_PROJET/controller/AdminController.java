@@ -23,13 +23,13 @@ public class AdminController {
         this.clientService = clientService;
     }
 
-    // 🔑 Login Admin
+    //login Admin
     @PostMapping("/login")
     public Admin login(@RequestBody Admin admin) {
         return adminService.loginAdmin(admin.getEmail(), admin.getPassword());
     }
 
-    // 📋 CRUD Admin
+    //CRUD Admin
     @GetMapping
     public List<Admin> getAllAdmins() {
         return adminService.getAllAdmins();
@@ -50,7 +50,7 @@ public class AdminController {
         adminService.deleteAdmin(id);
     }
 
-    // 📋 Gestion des Agents
+    //Gestion des Agents
     @GetMapping("/agents")
     public List<Agent> getAllAgents() {
         return agentService.getAllAgents();
@@ -71,7 +71,7 @@ public class AdminController {
         agentService.deleteAgent(id);
     }
 
-    // 📋 Gestion des Clients
+    //Gestion des Clients
     @GetMapping("/clients")
     public List<Client> getAllClients() {
         return clientService.getAllClients();

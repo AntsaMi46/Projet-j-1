@@ -1,0 +1,16 @@
+<h2>Mes appels (Client)</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th><th>Nom</th><th>Date</th><th>Statut</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let appel of appels">
+      <td>{{ appel.id }}</td>
+      <td>{{ appel.callerName }}</td>
+      <td>{{ appel.callTime | date:'short' }}</td>
+      <td>{{ appel.status }}</td>
+    </tr>
+  </tbody>
+</table>

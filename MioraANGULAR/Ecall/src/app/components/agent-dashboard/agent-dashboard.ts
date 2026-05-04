@@ -70,4 +70,7 @@ export class AgentDashboard implements OnInit {
     this.agentService.currentAgent = null;
     this.router.navigate(['/agent']);
   }
+  retour() {
+    this.router.navigate(['/agent-home']);
+  }
 }

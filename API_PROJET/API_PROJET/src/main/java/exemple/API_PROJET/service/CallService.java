@@ -34,4 +34,12 @@ public class CallService {
         return callRepository.findByClientId(clientId);
 
     }
+    public List<Appel> getAllAppels() {
+        return callRepository.findAll();
+    }
+    public Appel updateStatus(Long id,String status){
+        Appel appel =callRepository.findById(id).orElseThrow();
+        appel.setStatus(status);
+        return callRepository.save(appel);
+    }
 }

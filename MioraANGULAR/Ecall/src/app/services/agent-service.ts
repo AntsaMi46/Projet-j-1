@@ -14,6 +14,10 @@ export class AgentService {
       tap((agent: any) => { this.currentAgent = agent; })
     );
   }
+  getCallsByAgent(agentId: number): Observable<any[]> {
+  return this.http.get<any[]>(`http://localhost:8080/api/calls/agent/${agentId}`);
+}
+
 
   getById(id: number): Observable<any> { return this.http.get(`${this.url}/${id}`); }
   update(id: number, data: any): Observable<any> { return this.http.put(`${this.url}/${id}`, data); }
